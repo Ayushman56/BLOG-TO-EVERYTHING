@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow | Content Synthesis Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Google Signature Colors */
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC04;
+            --google-green: #34A853;
+            --flow-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--flow-bg);
+            color: #1f1f1f;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+
+        /* Liquid Flow Background - Animated Mesh Gradient */
+        .flow-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(66, 133, 244, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(234, 67, 53, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(251, 188, 4, 0.15) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(52, 168, 83, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(66, 133, 244, 0.1) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: mesh-flow 20s ease infinite alternate;
+        }
+
+        @keyframes mesh-flow {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        /* Organic Morphing Blobs with Google Colors */
+        .blob {
+            position: absolute;
+            filter: blur(100px);
+            opacity: 0.25;
+            z-index: -1;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        @keyframes blob-morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(0,0) rotate(0deg) scale(1); }
+            33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: translate(10vw, 10vh) rotate(120deg) scale(1.2); }
+            66% { border-radius: 50% 50% 30% 70% / 30% 40% 60% 50%; transform: translate(-5vw, 15vh) rotate(240deg) scale(0.8); }
+        }
+
+        .blob-animate {
+            animation: blob-morph 25s ease-in-out infinite alternate;
+        }
+
+        /* Refined Glassmorphism with Gradient Border */
+        .glass {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+
+        .glass::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(135deg, 
+                rgba(66, 133, 244, 0.3), 
+                rgba(234, 67, 53, 0.1), 
+                rgba(251, 188, 4, 0.1), 
+                rgba(52, 168, 83, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .flow-text {
+            background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-flow 6s linear infinite;
+        }
+
+        @keyframes text-flow {
+            to { background-position: 300% center; }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "framer-motion": "https://esm.sh/framer-motion@^12.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-hot-toast": "https://esm.sh/react-hot-toast@^2.6.0",
+    "react-hook-form": "https://esm.sh/react-hook-form@^7.71.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="flow-background"></div>
+    <!-- Global Persistent Blobs -->
+    <div class="blob blob-animate w-[800px] h-[800px] -top-[20%] -left-[10%] bg-[#4285F4]"></div>
+    <div class="blob blob-animate w-[600px] h-[600px] bottom-[10%] -right-[5%] bg-[#EA4335]" style="animation-delay: -5s;"></div>
+    <div class="blob blob-animate w-[500px] h-[500px] top-[40%] left-[30%] bg-[#FBBC04]" style="animation-delay: -12s;"></div>
+    <div class="blob blob-animate w-[700px] h-[700px] top-[10%] right-[20%] bg-[#34A853]" style="animation-delay: -18s;"></div>
+    
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
